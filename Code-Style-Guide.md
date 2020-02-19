@@ -92,6 +92,16 @@ import Combustion from 'engine/Combustion'
 import Engine from '../engine/Combustion'
 ```
 
+```typescript
+
+// __tests__/App.tsx
+// Good
+import App from '../App'
+
+// Bad
+import App from 'components/App'
+```
+
 # Strings
 
 [Template Literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) are preferred.
