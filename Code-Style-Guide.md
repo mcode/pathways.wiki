@@ -63,6 +63,7 @@ Debugging `console.logs` are not ok.
 # Module imports
 
 Use a relative import if the module is located in the current or a child directory.
+Tests should use a relative import for the module they are testing when located in the `__tests__` directory in the module.
 Otherwise use an absolute import.
 
 e.g.
