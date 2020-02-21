@@ -1,5 +1,10 @@
 # Table of Contents
 * [Linting and Formatting](#linting-and-formatting)
+* [Programming Languages](#programming-languages)
+* [Styling](#styling)
+  * [Style Naming](#style-naming)
+
+
 # Linting and Formatting
 
 This project uses [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/) to define, inspect and automatically correct (when possible) the style and format of source code in the repository.
