@@ -294,5 +294,16 @@ git rebase master
 ```bash
 git push -f
 ```
+# Using Icons
+This project uses [Font Awesome Icons](https://github.com/FortAwesome/react-fontawesome).
 
+Icons should be [explicitly imported](https://github.com/FortAwesome/react-fontawesome#explicit-import).
 
+```typescript
+// Good
+import { faCheck } from '@fortawesome/free-solid-svg-icons'
+const element = <FontAwesomeIcon icon={faCheck} />
+
+// Bad
+const element = <FontAwesomeIcon icon="check" />
+```
