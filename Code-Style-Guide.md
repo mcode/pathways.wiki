@@ -204,6 +204,8 @@ Do not define functions or classes in any `index.ts` files.  The `index.ts` file
 # Functions vs Classes
 Prefer functions over classes if the instances of the class would be ephemeral.
 
+Always use React function components, not class components.
+
 # Types Alias vs Interface
 
 For consistency prefer type aliases over interfaces.
