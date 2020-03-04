@@ -143,7 +143,7 @@ e.g. use
 ```tsx
 const name = 'John'
 
-console.log(`Hi ${name})
+console.log(`Hi ${name}`)
 ```
 
 not
@@ -155,6 +155,12 @@ console.log('Hi ' + name)
 ```
 
 Prefer single quotes to double quotes.
+
+Break long strings over multiple lines:
+```tsx
+const sentence = `A very long string that needs\
+to be broken up over multiple lines`
+```
 
 # Default Exports
 
