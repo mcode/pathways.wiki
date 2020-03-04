@@ -156,10 +156,14 @@ console.log('Hi ' + name)
 
 Prefer single quotes to double quotes.
 
-Break long strings over multiple lines:
+Do not break long strings over multiple lines
 ```tsx
-const sentence = `A very long string that needs\
-to be broken up over multiple lines`
+// Bad
+const sentence = `A very long string that should not\
+be broken up over multiple lines`;
+
+// Good
+const sentence = 'A very long string that should not be broken up over multiple lines';
 ```
 
 # Default Exports
