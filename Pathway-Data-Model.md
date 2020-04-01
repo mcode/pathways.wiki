@@ -62,8 +62,6 @@ The impetus for the documentation resource is that the CQL execution engine does
 
 ## Pathway Evaluation Results
  - `patientId`: string - identifier for the patient (ie, the `id` field from the Patient FHIR resource)
- - `currentState`: string - the current state along the pathway that the patient is in
- - `currentStatus`: string - the status of the current state, derived from the FHIR status. For example if the current state represents a medication regimen, the status may be in-progress, etc.
- - `nextRecommendation`: (string | object) - 
- - `documentation`: list\<([Documentation Resource](#documentation-resource) | string)> - 
- - `path`: list\<string> - the sequence of state names indicating the path the patient has taken so far through the pathway
+ - `currentStates`: string[] - all possible states which are marked as current. This could be one state with a documentation resource which is incomplete or a list of the next states to move to
+ - `documentation`: list\<([Documentation](#documentation) | string)> - the documentation for each state with a resource associated to it
+ - `path`: list\<string> - the sequence of state names indicating the path the patient has taken so far through the pathway. This is all states who have an associated documentation
