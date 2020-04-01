@@ -40,19 +40,10 @@ A guidance state will transition out to one or more states, where during executi
 A Branch state represents a "fork in the road" where the flow of the module is directed by some logical condition. A branch state will transition out to two or more states, where during execution only one path will be chosen.
 
 ### Transition
-
  - `transition`: string - the key of the state to transition to
  - `condition`: object? - (optional: only transitions from branch states will have conditions)
    - `description`: string - human readable description of the condition that would lead to this transition being taken
    - `cql`: string - CQL snippet that returns a [Documentation Resource](#documentation-resource) pointing to documentation of the given query, if this transition should be taken. (for example, if the transition should be taken for patients with tumor marker of HER2+, the CQL should return the TumorMarkerTest Observation for documentation)
-
-### Documentation Resource
-The impetus for the documentation resource is that the CQL execution engine does not work with raw FHIR but with FHIR-like models, and as such does not return raw FHIR from queries. The idea here is that instead of trying to rebuild the FHIR using a complex CQL query, we will instead just query enough information to re-fetch the relevant FHIR if necessary. (ex, the resourceType and ID)
-
- - `resourceType`: string - The resourceType of the FHIR resource that was returned (ex, Procedure, MedicationRequest, etc)
- - `id`: string - The id field from the FHIR resource that was returned, to allow for a query to fetch the full resource.
- - `status`: string - Status code from the FHIR resource. (TODO: there may need to be some processing on this)
- - `state`: string - Name of the state for which this resource was fetched
 
 ## Criteria Evaluation Results
  - `elementName`: string - friendly name of the mCODE element
@@ -63,5 +54,16 @@ The impetus for the documentation resource is that the CQL execution engine does
 ## Pathway Evaluation Results
  - `patientId`: string - identifier for the patient (ie, the `id` field from the Patient FHIR resource)
  - `currentStates`: string[] - all possible states which are marked as current. This could be one state with a documentation resource which is incomplete or a list of the next states to move to
- - `documentation`: list\<([Documentation](#documentation) | string)> - the documentation for each state with a resource associated to it
+ - `documentation`: list\<([Documentation](#Documentation))> - the documentation for each state with a resource associated to it
  - `path`: list\<string> - the sequence of state names indicating the path the patient has taken so far through the pathway. This is all states who have an associated documentation
+
+### Documentation
+The impetus for the documentation is that the CQL execution engine does not work with raw FHIR but with FHIR-like models, and as such does not return raw FHIR from queries. The idea here is that instead of trying to rebuild the FHIR using a complex CQL query, we will instead just query enough information to re-fetch the relevant FHIR if necessary. (ex, the resourceType and ID)
+- `state`: string - Name of the state for which this resource was fetched
+
+### Documentation Resource
+Extends Documentation with the resource properties of the associated state.
+ - `resourceType`: string - The resourceType of the FHIR resource that was returned (ex, Procedure, MedicationRequest, etc)
+ - `id`: string - The id field from the FHIR resource that was returned, to allow for a query to fetch the full resource.
+ - `status`: string - Status code from the FHIR resource. (TODO: there may need to be some processing on this)
+ 
