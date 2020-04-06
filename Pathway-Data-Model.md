@@ -6,7 +6,10 @@ A Pathway is represented as a directed acyclic graph (DAG) comprised of states a
  - `description`: string - human readable description of the pathway
  - `library`: string - the name of a CQL library that this pathway references. In most cases this will likely be the `mCODE_Libray.cql`
  - `criteria`: list\<Criteria\> - list of prerequisite criteria that a patient should have, in terms of mCODE data, in order for the current pathway to be applicable
- - `states` : object - named key/value pairs of `State` objects
+ - `states`: object - named key/value pairs of `State` objects
+ - `elm` : object - wrapper for preconverted ELM based on the CQL in the pathway
+   - `criteria`: object - preconverted ELM for the CQL from the prerequisite criteria for the patient
+   - `navigational`: object - preconverted ELM for the CQL from the states in the pathway
 
 ### Criteria
  - `elementName`: string - friendly name of the mCODE element in question
