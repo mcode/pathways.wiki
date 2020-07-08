@@ -8,7 +8,7 @@ The Evaluation Engine represents the core function that identifies where a patie
 
 ### CQL Extractor
 (see src/engine/cql-extractor.ts)
-The CQL extractor takes the CQL library referenced in the Pathway, along with the CQL referenced in all recommendation states within the pathway, to construct a single CQL document. Each state within the pathway contains a CQL expression which is used to determine whether the patient has already gone through the given state or not.
+The CQL extractor takes the CQL library referenced in the Pathway, along with the CQL referenced in all recommendation nodes within the pathway, to construct a single CQL document. Each node within the pathway contains a CQL expression which is used to determine whether the patient has already gone through the given node or not.
 
 ### CQL Converter
 (see src/engine/cql-to-elm.ts)
@@ -20,7 +20,7 @@ The ELM from the previous step is executed against the patient's FHIR record, to
 
 ### Pathway Locator
 (see src/engine/output-results.ts)
-The results from the ELM executor are used to step through the pathway one state at a time to find the first state where the result of the CQL is either missing or indicates incomplete. (for instance a medication regimen may be started but not yet finished)
+The results from the ELM executor are used to step through the pathway one node at a time to find the first node where the result of the CQL is either missing or indicates incomplete. (for instance a medication regimen may be started but not yet finished)
 The pathway locator returns the patient's current location on the pathway, documentation of previous steps from the pathway, and the recommendation at the patient's current location in the pathway, if any.
 
 # Visualization
