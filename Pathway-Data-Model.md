@@ -8,7 +8,7 @@ A Pathway is represented as a directed acyclic graph (DAG) comprised of nodes an
  - `precondition`: list\<Precondition\> - list of required preconditions that a patient should have, in terms of mCODE data, in order for the current pathway to be applicable
  - `nodes`: object - named key/value pairs of `PathwayNode` objects
  - `elm` : object - wrapper for preconverted ELM based on the CQL in the pathway
-   - `precondition`: object - preconverted ELM for the CQL from the required preconditions for the patient
+   - `preconditions`: object - preconverted ELM for the CQL from the required preconditions for the patient
    - `navigational`: object - preconverted ELM for the CQL from the nodes in the pathway
 
 ### Precondition
